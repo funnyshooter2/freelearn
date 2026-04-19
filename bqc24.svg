@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" style="position: fixed; inset: 0; background: #000;">
+  <foreignObject x="0" y="0" width="100%" height="100%">
+    <body xmlns="http://www.w3.org/1999/xhtml" style="margin: 0; width: 100%; height: 100%; min-height: 100vh; overflow: auto; background-color: #0b0c10;">
+      <div id="root"></div>
+      <style><![CDATA[ html, body, #root { width: 100%; min-height: 100vh; margin: 0; } ]]></style>
+      <script><![CDATA[
+(() => {
+  const ns = 'http://www.w3.org/1999/xhtml';
+  const body = document.querySelector('body');
+  const head = document.createElementNS(ns, 'head');
+  body.prepend(head);
+
+  Object.defineProperty(document, 'head', { get() { return head; } });
+  Object.defineProperty(document, 'body', { get() { return body; } });
+
+  const originalCreateElement = document.createElement.bind(document);
+  document.createElement = function(tagName, options) {
+    return typeof tagName === 'string' ? document.createElementNS(ns, tagName, options) : originalCreateElement(tagName, options);
+  };
+})();
+
+const headNodes = [
+  { tag: 'link', attrs: { rel: 'stylesheet', href: './assets/index-Dy6TgePz.css' } },
+];
+for (const nodeDef of headNodes) {
+  const node = document.createElement(nodeDef.tag);
+  for (const [name, value] of Object.entries(nodeDef.attrs)) node.setAttribute(name, value);
+  document.head.appendChild(node);
+}
+
+const script = document.createElement('script'); script.type = 'module'; script.src = './assets/index-kBew-BnP.js'; document.body.appendChild(script);
+      ]]></script>
+    </body>
+  </foreignObject>
+</svg>
